@@ -65,32 +65,28 @@ npm run tauri build
 
 The installer is in `src-tauri/target/release/bundle/msi/`.
 
-**From macOS or Linux (cross-compile):**
+**From macOS or Linux (not recommended):**
 
-You need a Windows VM or cross-compilation toolchain. The simplest approach is using a Windows VM:
+Cross-compilation to Windows is not practical because Tauri requires Windows-specific GUI frameworks (WinRT) that can only be built on Windows. Even with Docker, Windows containers are extremely complex on macOS.
 
-```bash
-# On the Windows VM
-rustup target add x86_64-pc-windows-msvc
-npm install
-npm run tauri build
-```
+**Better option: Use GitHub Actions (CI/CD)**
 
-If using `cross` crate for Linux-to-Windows cross-compilation:
+This repository includes a workflow (`.github/workflows/build.yml`) that automatically builds for all platforms when you push to GitHub:
 
-```bash
-cargo install cross
-rustup target add x86_64-pc-windows-gnu
-npm install
-npm run tauri build -- --target x86_64-pc-windows-gnu
-```
+1. Push your code to a GitHub repository
+2. GitHub Actions automatically builds for macOS, Windows, and Linux
+3. Download builds from the "Actions" tab → Artifacts
+
+No local setup needed; builds happen in the cloud!
+
+Alternatively, set up a Windows VM or use a cloud provider's Windows instance.
 
 ### Linux Build (Bonus)
 
 If you want to build for Linux as well:
 
 ```bash
-rustup target add x86_64-unknown-linux-gnu
+sudo apt-get install -y libwebkit2gtk-4.1-dev
 npm install
 npm run tauri build
 ```
